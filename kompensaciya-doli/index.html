@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компенсация за пользование долей — Гиря. Право семьи и наследства</title>
+<meta name="description" content="Калькулятор компенсации за пользование долей в доме или квартире: сколько вам должен сособственник.">
+<link rel="stylesheet" href="../assets/tools.css">
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Гиря. Право семьи и наследства</div>
+<h1>Компенсация за пользование вашей долей</h1>
+<p class="lead">Если в доме или квартире живёт другой сособственник, а вы не можете пользоваться своей частью, можно требовать денежную компенсацию. Посчитайте ориентир.</p>
+<div class="card">
+  <label>Сколько стоит аренда всего дома или квартиры в месяц, ₽<span class="hint">Посмотрите похожие объявления в вашем районе</span></label>
+  <input id="rent" type="number" min="0" step="1000" placeholder="например, 30000">
+  <label>Ваша доля</label>
+  <div style="display:flex;gap:8px;align-items:center"><input id="a" type="number" min="1" value="1" style="width:90px"><span>/</span><input id="b" type="number" min="1" value="2" style="width:90px"></div>
+  <label>Сколько месяцев вы не можете пользоваться долей</label>
+  <input id="mon" type="number" min="1" placeholder="например, 24">
+</div>
+<div class="card" id="res" hidden>
+  <div class="small">Компенсация за весь период, ориентировочно</div>
+  <div class="big" id="sum">—</div>
+  <div class="row"><span>В месяц</span><b id="pm">—</b></div>
+  <div class="row"><span>В год</span><b id="py">—</b></div>
+  <div class="note warn">Суд взыскивает компенсацию, если вы действительно лишены возможности пользоваться своей долей — например, сособственник не пускает вас или жильё нельзя использовать вдвоём. Обычно сначала определяют порядок пользования. Размер суд считает по оценке, а не по объявлениям.</div>
+</div>
+<div class="cta">
+  <h2>Получите разбор от юриста</h2>
+  <p>Мария Николаевна Гиря — семейный юрист и медиатор, 20 лет практики. Напишите или позвоните: скажем, что делать в вашей ситуации и сколько это стоит.</p>
+  <div class="btns">
+    <a class="btn" href="tel:+79181442452">Позвонить: +7 918 144-24-52</a>
+    <a class="btn ghost" href="https://giryalaw.ru" target="_top">Оставить заявку на сайте</a>
+  </div>
+</div>
+<footer>Расчёт ориентировочный и не заменяет консультацию: итог зависит от обстоятельств дела и решения суда. © «Гиря. Право семьи и наследства»</footer>
+
+</div>
+<script>
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const $=id=>document.getElementById(id);['rent','a','b','mon'].forEach(i=>$(i).addEventListener('input',calc));
+function calc(){const r=+$('rent').value||0,a=+$('a').value||0,b=+$('b').value||0,m=+$('mon').value||0;if(!r||!a||!b||a>b){$('res').hidden=true;return}
+const pm=r*a/b;$('res').hidden=false;$('pm').textContent=rub(pm);$('py').textContent=rub(pm*12);$('sum').textContent=m?rub(pm*m):rub(pm)+' в месяц'}
+</script>
+</body>
+</html>

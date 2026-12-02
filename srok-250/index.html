@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Срок по ст. 250 ГК — Гиря. Право семьи и наследства</title>
+<meta name="description" content="Продали долю без вас: калькулятор трёхмесячного срока на перевод прав покупателя по ст. 250 ГК РФ.">
+<link rel="stylesheet" href="../assets/tools.css">
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Гиря. Право семьи и наследства</div>
+<h1>Продали долю без вас?</h1>
+<p class="lead">Сособственники имеют преимущественное право купить долю. Если её продали постороннему с нарушением этого права, перевести на себя права покупателя можно в течение трёх месяцев. Проверьте свой срок.</p>
+<div class="card">
+  <label>Когда вы узнали о продаже доли<span class="hint">Например, получили выписку из ЕГРН или новый собственник пришёл знакомиться</span></label>
+  <input id="d" type="date">
+  <label>Вам присылали письменное предложение купить эту долю?</label>
+  <div class="seg" id="n"><button type="button" data-v="no" aria-pressed="false">Нет</button><button type="button" data-v="yes" aria-pressed="false">Да</button><button type="button" data-v="unk" aria-pressed="false">Не помню</button></div>
+  <label id="lp" hidden>Постороннему продали дешевле или на других условиях, чем предлагали вам?</label>
+  <div class="seg" id="p" hidden><button type="button" data-v="yes" aria-pressed="false">Да</button><button type="button" data-v="no" aria-pressed="false">Нет</button><button type="button" data-v="unk" aria-pressed="false">Не знаю</button></div>
+</div>
+<div class="card" id="res" hidden>
+  <div class="small">Последний день, чтобы подать иск</div>
+  <div class="big" id="end">—</div>
+  <div class="row"><span>Осталось дней</span><b id="left">—</b></div>
+  <div class="note" id="v"></div>
+  <p class="small" style="margin-top:12px">Суды обычно требуют от истца внести на депозит суда сумму, которую заплатил покупатель. Деньги нужно подготовить заранее.</p>
+</div>
+<div class="cta">
+  <h2>Получите разбор от юриста</h2>
+  <p>Мария Николаевна Гиря — семейный юрист и медиатор, 20 лет практики. Напишите или позвоните: скажем, что делать в вашей ситуации и сколько это стоит.</p>
+  <div class="btns">
+    <a class="btn" href="tel:+79181442452">Позвонить: +7 918 144-24-52</a>
+    <a class="btn ghost" href="https://giryalaw.ru" target="_top">Оставить заявку на сайте</a>
+  </div>
+</div>
+<footer>Расчёт ориентировочный и не заменяет консультацию: итог зависит от обстоятельств дела и решения суда. © «Гиря. Право семьи и наследства»</footer>
+
+</div>
+<script>
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const $=id=>document.getElementById(id);let n='',p='';
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);calc()})}
+seg('n',v=>{n=v;$('lp').hidden=$('p').hidden=v!=='yes'});seg('p',v=>p=v);$('d').addEventListener('input',calc);
+function addM(dt,m){const last=new Date(dt.getFullYear(),dt.getMonth()+m+1,0).getDate();return new Date(dt.getFullYear(),dt.getMonth()+m,Math.min(dt.getDate(),last))}
+function calc(){const v=$('d').value;if(!v){$('res').hidden=true;return}const [y,m,d]=v.split('-').map(Number);const st=new Date(y,m-1,d),end=addM(st,3);
+const t=new Date();t.setHours(0,0,0,0);const left=Math.round((end-t)/864e5);$('res').hidden=false;
+$('end').textContent=end.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});$('left').textContent=left>=0?left:'срок истёк';
+let c='good',h='';
+if(n==='yes'&&p==='no')h='<b>Похоже, право не нарушено.</b> Если вам предложили купить долю на тех же условиях, а вы не купили её в течение месяца, продавец вправе продать её постороннему. Но стоит проверить документы: условия сделки часто отличаются от предложения.';
+else if(left<0){c='bad';h='<b>Трёхмесячный срок, скорее всего, прошёл.</b> Важно, когда вы узнали или должны были узнать о продаже: иногда срок считается позже, чем кажется. Принесите документы на консультацию — проверим, есть ли шанс.'}
+else if(left<=30){c='bad';h='<b>Срочно.</b> До конца срока меньше месяца. Нужно подготовить иск о переводе прав покупателя и деньги для внесения на депозит суда.'}
+else{c=n==='no'||p==='yes'?'warn':'good';h=(n==='no'?'<b>Если предложения купить долю не было, это признак нарушения преимущественного права.</b> ':p==='yes'?'<b>Продажа постороннему на лучших условиях — признак нарушения.</b> ':'<b>Время есть.</b> ')+'Запросите выписку из ЕГРН и договор, соберите доказательства и подготовьте деньги на депозит суда. Не тяните до последней недели.'}
+$('v').className='note '+c;$('v').innerHTML=h}
+</script>
+</body>
+</html>
