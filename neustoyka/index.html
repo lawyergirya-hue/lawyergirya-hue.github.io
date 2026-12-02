@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неустойка по алиментам — Гиря. Право семьи и наследства</title>
+<meta name="description" content="Калькулятор неустойки по алиментам: 0,1% от долга за каждый день просрочки.">
+<link rel="stylesheet" href="../assets/tools.css">
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Гиря. Право семьи и наследства</div>
+<h1>Неустойка по алиментам</h1>
+<p class="lead">Если алименты не платят по вине плательщика, с него можно взыскать неустойку — 0,1% от суммы долга за каждый день просрочки. Посчитайте ориентир.</p>
+<div class="card">
+  <label>Сумма долга по алиментам, ₽<span class="hint">Из постановления пристава о расчёте задолженности</span></label>
+  <input id="debt" type="number" min="0" step="1000" placeholder="например, 150000">
+  <label>С какой даты долг не погашен</label>
+  <input id="from" type="date">
+  <label>На какую дату считаем</label>
+  <input id="to" type="date">
+</div>
+<div class="card" id="res" hidden>
+  <div class="small">Неустойка, ориентировочно</div>
+  <div class="big" id="sum">—</div>
+  <div class="row"><span>Дней просрочки</span><b id="days">—</b></div>
+  <div class="row"><span>Неустойка за один день</span><b id="perday">—</b></div>
+  <div class="row"><span>Долг вместе с неустойкой</span><b id="total">—</b></div>
+  <div class="note warn">Это упрощённый расчёт на всю сумму долга. В суде неустойку считают по каждому пропущенному платежу отдельно, а суд может её уменьшить. Взыскивается она отдельным иском — подготовим его и посчитаем точно.</div>
+</div>
+<div class="cta">
+  <h2>Получите разбор от юриста</h2>
+  <p>Мария Николаевна Гиря — семейный юрист и медиатор, 20 лет практики. Напишите или позвоните: скажем, что делать в вашей ситуации и сколько это стоит.</p>
+  <div class="btns">
+    <a class="btn" href="tel:+79181442452">Позвонить: +7 918 144-24-52</a>
+    <a class="btn ghost" href="https://giryalaw.ru" target="_top">Оставить заявку на сайте</a>
+  </div>
+</div>
+<footer>Расчёт ориентировочный и не заменяет консультацию: итог зависит от обстоятельств дела и решения суда. © «Гиря. Право семьи и наследства»</footer>
+
+</div>
+<script>
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const $=id=>document.getElementById(id);
+$('to').value=new Date().toISOString().slice(0,10);
+['debt','from','to'].forEach(i=>$(i).addEventListener('input',calc));
+function calc(){const d=+$('debt').value||0,f=$('from').value,t=$('to').value;
+if(!d||!f||!t){$('res').hidden=true;return}
+const days=Math.max(0,Math.round((Date.parse(t)-Date.parse(f))/864e5));
+$('res').hidden=false;$('days').textContent=days;$('perday').textContent=rub(d*0.001);
+$('sum').textContent=rub(d*0.001*days);$('total').textContent=rub(d+d*0.001*days)}
+</script>
+</body>
+</html>
